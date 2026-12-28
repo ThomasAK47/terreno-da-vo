@@ -164,7 +164,9 @@ function solta() { if (est.livre) return; est.livre = true; est.toca = false; ct
 
 function tamanho() {
   const c = $('palco'), w = c.clientWidth, h = c.clientHeight; if (!w || !h) return; cam.aspect = w / h; R.setSize(w, h, false); comp?.setSize(w, h);
-  const largo = w > 760 || (w > h && h < 480), curto = $('cartao').classList.contains('curto'), sobra = Math.max(0, Math.min(1, (w / h - .85) / .6)), dx = largo && !curto ? -Math.min(190, w * .15) * sobra : 0, dy = largo ? (curto ? 0 : h * .12 * (1 - sobra)) : curto ? h * .04 : h * .17; // em tela quase quadrada, sobe em vez de ir para o lado cam.setViewOffset(w, h, dx, dy, w, h); cam.updateProjectionMatrix();
+  // em tela quase quadrada (tablet), a maquete sobe em vez de ir para o lado
+  const largo = w > 760 || (w > h && h < 480), curto = $('cartao').classList.contains('curto'), sobra = Math.max(0, Math.min(1, (w / h - .85) / .6)), dx = largo && !curto ? -Math.min(190, w * .15) * sobra : 0, dy = largo ? (curto ? 0 : h * .12 * (1 - sobra)) : curto ? h * .04 : h * .17;
+  cam.setViewOffset(w, h, dx, dy, w, h); cam.updateProjectionMatrix();
   passes?.forEach(p => { p.uniforms.px.value = 1 / (p.uniforms.v.value ? h : w); p.uniforms.foco.value = largo ? .5 : curto ? .54 : .66; }); if (!est.livre && est.fase === 'para') poe(pose(PARADAS[est.i], est.k0 ?? .5));
 }
 
