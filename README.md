@@ -11,7 +11,7 @@ Funciona no celular, no tablet e no computador, sem instalar nada.
 - **Tocar:** a câmera passeia sozinha pelas dez paradas.
 - **Arrastar:** gira a maquete. Com dois dedos, aproxima e afasta.
 - **Seta no canto do cartão:** recolhe o texto para ver a maquete em tela cheia.
-- **Medir, luz e camadas:** régua, fim de tarde, noite e uso do solo.
+- **Medir, luz e camadas:** esconder nomes e medidas, régua, fim de tarde, noite e uso do solo.
 - **Mapa:** a planta com as áreas de cada tipo de uso.
 
 ## O que tem aqui
