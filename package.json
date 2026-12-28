@@ -1,0 +1,10 @@
+{
+  "name": "terreno-da-vo",
+  "private": true,
+  "description": "Maquete 3D do terreno",
+  "scripts": {
+    "montar": "esbuild fonte/principal.js --bundle --minify --target=es2019,safari14,chrome80 --outfile=app.js"
+  },
+  "dependencies": { "three": "0.170.0" },
+  "devDependencies": { "esbuild": "0.24.0" }
+}
